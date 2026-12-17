@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Typing Master — Premium Typing Speed & Learning Platform
 
-## Getting Started
+A professional, full-featured typing speed and learning platform built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui. All features run client-side with LocalStorage persistence — no backend or API keys required.
 
-First, run the development server:
+## Features
+
+- **Typing Test**: 8 time modes (15s to unlimited), 8 text categories, 5 difficulty levels, 3 languages (English, Uzbek, Russian)
+- **Real-time WPM & Accuracy**: Live calculations during typing with color-coded feedback (correct/green, incorrect/red)
+- **Dashboard**: Personal stats, recent tests, daily challenge, quick test start
+- **Results & Statistics**: WPM and accuracy charts, test history, personal records
+- **Learning Center**: 10 progressive lessons from home row to advanced paragraphs
+- **Practice Mode**: Focused practice for letters, words, numbers, punctuation, code symbols
+- **Daily Challenge**: Daily targets for WPM and accuracy with rewards
+- **Achievements**: Unlock achievements based on real performance (First Test, 50/80/100 WPM, 95% Accuracy, 100 Tests, 1 Hour Practice)
+- **Settings**: Language, theme (light/dark/system), sound, font size, caret style, data management
+- **Responsive**: Desktop sidebar navigation, mobile-friendly navigation
+- **Offline**: All features work without internet connection
+
+## Technologies
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS v4
+- shadcn/ui components
+- Lucide React Icons
+- Framer Motion
+- Recharts (charts)
+- Zustand (state management)
+- LocalStorage (data persistence)
+- Vitest (unit testing)
+- React Testing Library
+- Playwright (E2E testing)
+
+## Installation
 
 ```bash
+# Clone the repository
+git clone <repository-url>
+cd typing-master
+
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Run unit tests
+npm run test
+
+# Run E2E tests
+npm run test:e2e
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Development Commands
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server with Turbopack |
+| `npm run build` | Build for production |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
+| `npm run test` | Run unit tests with Vitest |
+| `npm run test:e2e` | Run E2E tests with Playwright |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+typing-master/
+├── app/
+│   ├── dashboard/       # Dashboard page
+│   ├── typing-test/     # Typing test page
+│   ├── practice/        # Practice mode page
+│   ├── lessons/         # Learning Center
+│   ├── daily-challenge/ # Daily Challenge
+│   ├── records/         # Records & Statistics
+│   ├── settings/        # Settings page
+│   ├── layout.tsx       # Root layout with sidebar
+│   ├── page.tsx         # Home (redirects to dashboard)
+│   └── globals.css      # Tailwind v4 styles
+├── components/
+│   ├── ui/              # shadcn/ui base components
+│   ├── layout/          # Sidebar and mobile nav
+│   ├── typing/          # Typing test components
+│   ├── stats/           # Statistics components
+│   └── ...
+├── lib/
+│   ├── store.ts         # Zustand store with LocalStorage
+│   ├── typing-engine.ts # WPM/accuracy calculations
+│   ├── texts.ts         # Typing texts by language/category/difficulty
+│   ├── i18n.ts          # Translations (EN/UZ/RU)
+│   ├── utils.ts         # Utility functions
+│   └── types.ts         # TypeScript types
+├── tests/
+│   ├── unit/            # Unit tests
+│   ├── components/      # Component tests
+│   └── e2e/             # Playwright E2E tests
+├── vitest.config.ts     # Vitest configuration
+├── playwright.config.ts # Playwright configuration
+└── package.json
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push your code to a GitHub repository
+2. Connect your repository to Vercel
+3. Import the project — Vercel auto-detects Next.js
+4. Deploy — no environment variables required
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Data Persistence
 
-## Deploy on Vercel
+All user data (test results, records, achievements, lesson progress, daily challenge state, settings) is stored in LocalStorage under the key `typing_master_v1`. Data persists across page reloads and browser sessions.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Testing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **33 unit tests** covering WPM calculations, accuracy, timer, text retrieval, i18n, and Zustand store
+- **Playwright E2E tests** for critical user flows
+
+## License
+
+MIT
